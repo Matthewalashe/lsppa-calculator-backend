@@ -5,10 +5,10 @@ app.use(express.json());
 
 // ===== CORS (Local testing) =====
 app.use((req, res, next) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Origin", "*"); // later restrict
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS,GET");
-  if (req.method === "OPTIONS") return res.sendStatus(200);
+  if (req.method === "OPTIONS") return res.status(200).end();
   next();
 });
 
@@ -117,3 +117,4 @@ app.post("/init-payment", async (req, res) => {
 app.listen(3000, () => {
   console.log("✅ Backend running on http://localhost:3000");
 });
+
